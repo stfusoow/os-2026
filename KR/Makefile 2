@@ -1,0 +1,15 @@
+CC      ?= gcc
+CFLAGS  ?= -std=gnu11 -Wall -Wextra -O2 -fno-builtin -fno-stack-protector -U_FORTIFY_SOURCE \
+           -fno-tree-loop-distribute-patterns -pthread
+LDLIBS  ?= -pthread
+
+dag_scheduler: dag_scheduler.c
+	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
+
+check: dag_scheduler
+	@nm -u dag_scheduler
+
+clean:
+	rm -f dag_scheduler
+
+.PHONY: clean check
